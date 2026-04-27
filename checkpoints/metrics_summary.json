@@ -1,0 +1,74 @@
+{
+    "model_checkpoint": "E:\\project 2\\checkpoints\\best_model.pth",
+    "test_data_dir": "E:\\project 2\\data\\skin_final\\test",
+    "total_samples": 7283,
+    "accuracy_percent": 94.69998626939447,
+    "average_loss": 0.22927450319560858,
+    "class_names": [
+        "Acne",
+        "Benign Tumor",
+        "Eczema",
+        "Fungal Infection",
+        "Healthy Skin",
+        "Melanoma",
+        "Psoriasis",
+        "Skin Cancer",
+        "Viral Infection"
+    ],
+    "per_class": {
+        "Acne": {
+            "precision": 0.9596928982725528,
+            "recall": 0.9861932938856016,
+            "f1_score": 0.9727626459143969,
+            "support": 507
+        },
+        "Benign Tumor": {
+            "precision": 0.9165085388994307,
+            "recall": 0.8186440677966101,
+            "f1_score": 0.864816472694718,
+            "support": 590
+        },
+        "Eczema": {
+            "precision": 0.8988902589395807,
+            "recall": 0.8977832512315271,
+            "f1_score": 0.8983364140480592,
+            "support": 812
+        },
+        "Fungal Infection": {
+            "precision": 0.8980891719745223,
+            "recall": 0.8961864406779662,
+            "f1_score": 0.897136797454931,
+            "support": 472
+        },
+        "Healthy Skin": {
+            "precision": 0.98816029143898,
+            "recall": 0.9796839729119639,
+            "f1_score": 0.9839038766719564,
+            "support": 2215
+        },
+        "Melanoma": {
+            "precision": 0.9841089670828603,
+            "recall": 0.9954075774971297,
+            "f1_score": 0.9897260273972602,
+            "support": 871
+        },
+        "Psoriasis": {
+            "precision": 0.8934707903780069,
+            "recall": 0.9090909090909091,
+            "f1_score": 0.901213171577123,
+            "support": 572
+        },
+        "Skin Cancer": {
+            "precision": 0.9584199584199584,
+            "recall": 0.9935344827586207,
+            "f1_score": 0.9756613756613757,
+            "support": 928
+        },
+        "Viral Infection": {
+            "precision": 0.8524096385542169,
+            "recall": 0.8955696202531646,
+            "f1_score": 0.8734567901234568,
+            "support": 316
+        }
+    }
+}
