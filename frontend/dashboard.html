@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Medical AI Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-heartbeat"></i> Medical AI</h2>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link active">
+                            <i class="fas fa-chart-line"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profile.html" class="nav-link">
+                            <i class="fas fa-user-circle"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skin-analysis.html" class="nav-link">
+                            <i class="fas fa-microscope"></i> Skin Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="lab-analysis.html" class="nav-link">
+                            <i class="fas fa-flask"></i> Lab Results
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="chatbot.html" class="nav-link">
+                            <i class="fas fa-robot"></i> AI Chatbot
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sound-analysis.html" class="nav-link">
+                            <i class="fas fa-microphone-alt"></i> Sound Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="health-records.html" class="nav-link">
+                            <i class="fas fa-file-medical"></i> Health Records
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">
+                            <i class="fas fa-info-circle"></i> About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Dashboard</h1>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">U</div>
+                    <span id="userName">User</span>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-chart-bar" style="font-size: 2.5rem; opacity: 0.3; position: absolute; right: 20px; top: 20px;"></i>
+                    <h3 id="totalAnalyses">0</h3>
+                    <p><i class="fas fa-clipboard-check"></i> Total Analyses</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-microscope" style="font-size: 2.5rem; opacity: 0.3; position: absolute; right: 20px; top: 20px;"></i>
+                    <h3 id="skinAnalyses">0</h3>
+                    <p><i class="fas fa-hand-sparkles"></i> Skin Analyses</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-flask" style="font-size: 2.5rem; opacity: 0.3; position: absolute; right: 20px; top: 20px;"></i>
+                    <h3 id="labAnalyses">0</h3>
+                    <p><i class="fas fa-vial"></i> Lab Analyses</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-microphone-alt" style="font-size: 2.5rem; opacity: 0.3; position: absolute; right: 20px; top: 20px;"></i>
+                    <h3 id="soundAnalyses">0</h3>
+                    <p><i class="fas fa-volume-up"></i> Sound Analyses</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h2>
+                </div>
+                <div class="stats-grid">
+                    <a href="skin-analysis.html" class="btn btn-primary"><i class="fas fa-microscope"></i> Analyze Skin</a>
+                    <a href="lab-analysis.html" class="btn btn-primary"><i class="fas fa-flask"></i> Analyze Lab Results</a>
+                    <a href="chatbot.html" class="btn btn-primary"><i class="fas fa-robot"></i> Chat with AI</a>
+                    <a href="sound-analysis.html" class="btn btn-primary"><i class="fas fa-microphone-alt"></i> Analyze Sound</a>
+                </div>
+            </div>
+
+            <!-- Recent Records -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-history"></i> Recent Health Records</h2>
+                    <a href="health-records.html" style="color: var(--primary-color);"><i class="fas fa-arrow-right"></i> View All</a>
+                </div>
+                <div id="recentRecords">
+                    <p style="text-align: center; color: #7f8c8d;"><i class="fas fa-spinner fa-spin"></i> Loading...</p>
+                </div>
+            </div>
+
+            <!-- Health Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title"><i class="fas fa-chart-area"></i> Health Overview</h2>
+                </div>
+                <canvas id="healthChart" width="400" height="200"></canvas>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Check authentication
+        checkAuth();
+
+        // Load dashboard data
+        loadDashboardData();
+
+        async function loadDashboardData() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+            // Update user info
+            document.getElementById('userName').textContent = user.name || 'User';
+            document.getElementById('userAvatar').textContent = (user.name || 'U')[0].toUpperCase();
+
+            try {
+                const response = await fetch('http://localhost:5000/api/dashboard/stats', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Update stats
+                    document.getElementById('totalAnalyses').textContent = data.total_analyses;
+                    document.getElementById('skinAnalyses').textContent = data.skin_analyses;
+                    document.getElementById('labAnalyses').textContent = data.lab_analyses;
+                    document.getElementById('soundAnalyses').textContent = data.sound_analyses;
+
+                    // Display recent records
+                    displayRecentRecords(data.recent_records);
+                }
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+            }
+        }
+
+        function displayRecentRecords(records) {
+            const container = document.getElementById('recentRecords');
+            
+            if (!records || records.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #7f8c8d;">No records yet. Start by analyzing your health!</p>';
+                return;
+            }
+
+            container.innerHTML = records.map(record => `
+                <div class="result-item">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div class="result-label">${record.record_type.toUpperCase()} Analysis</div>
+                            <div class="result-value">${record.diagnosis}</div>
+                            <small style="color: #95a5a6;">${new Date(record.created_at).toLocaleDateString()}</small>
+                        </div>
+                        <span class="severity-badge severity-${record.severity}">${record.severity}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

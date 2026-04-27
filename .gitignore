@@ -1,0 +1,165 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+
+# Database (local only)
+*.db
+*.sqlite3
+
+# Environment
+.env
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Windows
+*.tmp
+*.temp
+Desktop.ini
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+
+# Large binary files
+*.exe
+*.dll
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ============================================
+# DATASETS - DO NOT INCLUDE IN REPOSITORY
+# ============================================
+data/
+processed_data/
+train/
+test/
+val/
+datasets_raw/
+archive/
+archive (1)/
+archive (2)/
+archive (3)/
+chatbot/
+chatbot_training_combined/
+diseases/
+drugs-datasets-master/
+drugs-datasets-processed/
+ISIC2016_Task1/
+ISIC2018/
+ISIC2019/
+lab/
+lab_results/
+respiratory_sounds/
+skin/
+skin_images/
+sound/
+
+# ============================================
+# MODELS - DO NOT INCLUDE (use checkpoints/)
+# ============================================
+models_pretrained/
+
+# ============================================
+# UPLOADS - User uploaded files (runtime)
+# ============================================
+backend/uploads/
+uploads/
+
+# ============================================
+# TESSERACT - Too large for Git
+# ============================================
+tessdata/
+tesseract/
+
+# ============================================
+# MODELS FOLDER - Root level only (not backend/models)
+# ============================================
+/models/
+
+# ============================================
+# NOTEBOOKS - Development only
+# ============================================
+notebooks/
+
+# ============================================
+# MISC - Temporary/generated files
+# ============================================
+models_summary/
+doc/
+*.html
+!frontend/*.html
+.aider*
+
+# ============================================
+# PROCESSED DATA - Database files (too large)
+# ============================================
+processed_data/
+
+
+# ============================================
+# TinyLlama model (too large for Git)
+# ============================================
+TinyLlama/
+tinyllama/
+
+# ============================================
+# Backups and archives
+# ============================================
+backup_*/
+*.bak
+
+# ============================================
+# Generated documentation / build artifacts
+# ============================================
+*.spec
+*.docx
+*.txt
+!requirements.txt
+
+
+# ============================================
+# Project archives
+# ============================================
+_archive/
+archive_unused/
+backup_*/
+
+# ============================================
+# Generated reports
+# ============================================
+PROJECT_STRUCTURE_REPORT.json
+
+# ============================================
+# PyInstaller
+# ============================================
+*.spec
+dist/
+build/
+
+
+# ============================================
+# Checkpoint files (uploaded separately to GitHub Releases)
+# ============================================
+checkpoints/
+!checkpoints/README.md
+

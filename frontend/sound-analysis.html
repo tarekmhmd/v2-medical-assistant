@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound Analysis - Medical AI Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏥 Medical AI</h2>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><span>📊</span> Dashboard</a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link"><span>👤</span> Profile</a></li>
+                    <li class="nav-item"><a href="skin-analysis.html" class="nav-link"><span>🔬</span> Skin Analysis</a></li>
+                    <li class="nav-item"><a href="lab-analysis.html" class="nav-link"><span>🧪</span> Lab Results</a></li>
+                    <li class="nav-item"><a href="chatbot.html" class="nav-link"><span>💬</span> AI Chatbot</a></li>
+                    <li class="nav-item"><a href="sound-analysis.html" class="nav-link active"><span>🎤</span> Sound Analysis</a></li>
+                    <li class="nav-item"><a href="health-records.html" class="nav-link"><span>📋</span> Health Records</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"><span>ℹ️</span> About Us</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link"><span>📧</span> Contact</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="logout()"><span>🚪</span> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>🎤 Respiratory Sound Analysis</h1>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Select Analysis Mode</h2>
+                </div>
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <button class="btn btn-primary" id="uploadModeBtn" onclick="setMode('upload')" style="flex: 1;">
+                        📁 Upload Audio File
+                    </button>
+                    <button class="btn btn-secondary" id="liveModeBtn" onclick="setMode('live')" style="flex: 1;">
+                        🎤 Record from Microphone
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Mode -->
+            <div class="card" id="uploadModeCard">
+                <div class="card-header">
+                    <h2 class="card-title">Upload Audio Recording</h2>
+                </div>
+
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">🎙️</div>
+                    <h3>Click or Drag to Upload</h3>
+                    <p>Upload a recording of your breathing or coughing</p>
+                    <p style="color: #95a5a6; font-size: 0.9rem;">Supported formats: WAV, MP3, M4A</p>
+                </div>
+
+                <input type="file" id="fileInput" class="file-input" accept="audio/*">
+
+                <div id="audioPreview" class="hidden" style="text-align: center; margin: 20px 0;">
+                    <audio id="previewAudio" controls style="width: 100%; max-width: 500px;"></audio>
+                </div>
+
+                <button id="analyzeBtn" class="btn btn-primary hidden" onclick="analyzeSound()">
+                    Analyze Sound
+                </button>
+
+                <div id="uploadResults"></div>
+            </div>
+
+            <!-- Live Recording Mode -->
+            <div class="card hidden" id="liveModeCard">
+                <div class="card-header">
+                    <h2 class="card-title">🎤 Live Recording</h2>
+                </div>
+
+                <div style="text-align: center; padding: 30px;">
+                    <div id="recordingStatus" style="margin-bottom: 20px;">
+                        <div class="upload-icon" style="font-size: 48px;">🎙️</div>
+                        <h3>Ready to Record</h3>
+                        <p>Click the button below to start recording</p>
+                    </div>
+
+                    <div id="recordingTimer" class="hidden" style="font-size: 48px; font-weight: bold; color: #e74c3c; margin: 20px 0;">
+                        <span id="timerDisplay">0:00</span>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <label style="margin-right: 10px;">Duration:</label>
+                        <select id="recordingDuration" style="padding: 8px; border-radius: 5px;">
+                            <option value="5">5 seconds</option>
+                            <option value="10" selected>10 seconds</option>
+                            <option value="15">15 seconds</option>
+                            <option value="30">30 seconds</option>
+                        </select>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <label>
+                            <input type="checkbox" id="saveRecording" checked>
+                            Save recording for later review
+                        </label>
+                    </div>
+
+                    <button id="recordBtn" class="btn btn-primary" onclick="startLiveRecording()">
+                        🔴 Start Recording
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger hidden" onclick="stopRecording()">
+                        ⏹️ Stop Recording
+                    </button>
+                </div>
+
+                <div id="liveResults"></div>
+            </div>
+
+            <div id="results"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">ℹ️ Recording Tips</h2>
+                </div>
+                <ul style="line-height: 2;">
+                    <li>Record in a quiet environment</li>
+                    <li>Hold the microphone close to your mouth</li>
+                    <li>Record for at least 5-10 seconds</li>
+                    <li>Include several breaths or coughs</li>
+                    <li>Avoid background noise</li>
+                    <li>Use a good quality microphone if possible</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        checkAuth();
+
+        let selectedFile = null;
+        let currentMode = 'upload';
+        let recordingInterval = null;
+        let recordingStartTime = null;
+
+        // Initialize file input handler
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            handleFileSelection(e.target.files[0]);
+        });
+
+        const uploadArea = document.getElementById('uploadArea');
+        setupDragAndDrop(uploadArea, handleFileSelection);
+
+        // Mode switching
+        function setMode(mode) {
+            currentMode = mode;
+            const uploadBtn = document.getElementById('uploadModeBtn');
+            const liveBtn = document.getElementById('liveModeBtn');
+            const uploadCard = document.getElementById('uploadModeCard');
+            const liveCard = document.getElementById('liveModeCard');
+
+            if (mode === 'upload') {
+                uploadBtn.className = 'btn btn-primary';
+                liveBtn.className = 'btn btn-secondary';
+                uploadCard.classList.remove('hidden');
+                liveCard.classList.add('hidden');
+            } else {
+                uploadBtn.className = 'btn btn-secondary';
+                liveBtn.className = 'btn btn-primary';
+                uploadCard.classList.add('hidden');
+                liveCard.classList.remove('hidden');
+            }
+        }
+
+        function handleFileSelection(file) {
+            if (!file || !file.type.startsWith('audio/')) {
+                showNotification('Please select a valid audio file', 'error');
+                return;
+            }
+
+            selectedFile = file;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('previewAudio').src = e.target.result;
+                document.getElementById('audioPreview').classList.remove('hidden');
+                document.getElementById('analyzeBtn').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function analyzeSound() {
+            if (!selectedFile) {
+                showNotification('Please select an audio file first', 'error');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('uploadResults');
+            showLoading(resultsDiv);
+
+            try {
+                const result = await uploadFile('/analyze/sound', selectedFile, 'audio');
+                displayResult(resultsDiv, result);
+                showNotification('Analysis completed successfully!', 'success');
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+                showNotification('Analysis failed. Please try again.', 'error');
+            }
+        }
+
+        // Live Recording Variables
+        let mediaStream = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+
+        // Check browser MediaRecorder support
+        function checkMediaRecorderSupport() {
+            if (!window.MediaRecorder) {
+                return { supported: false, message: 'MediaRecorder is not supported in this browser. Please use Chrome, Edge, or Firefox.' };
+            }
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return { supported: false, message: 'MediaDevices API is not supported in this browser.' };
+            }
+            return { supported: true };
+        }
+
+        // Initialize microphone with full error handling
+        async function initializeMicrophone() {
+            const support = checkMediaRecorderSupport();
+            if (!support.supported) {
+                throw new Error(support.message);
+            }
+
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        sampleRate: 44100
+                    }
+                });
+
+                // Validate stream has audio tracks
+                const audioTracks = mediaStream.getAudioTracks();
+                if (!audioTracks || audioTracks.length === 0) {
+                    throw new Error('No audio tracks found in microphone stream');
+                }
+
+                console.log('Microphone initialized:', audioTracks[0].label);
+                return mediaStream;
+
+            } catch (error) {
+                // Handle specific permission errors
+                if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
+                    throw new Error('Microphone Access Required. Please allow microphone access in your browser settings and try again.');
+                } else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
+                    throw new Error('Device Not Found. No microphone detected. Please connect a microphone and try again.');
+                } else if (error.name === 'SecurityError' || error.name === 'SecurityError') {
+                    throw new Error('Security Error. Microphone access is blocked due to security restrictions.');
+                } else if (error.name === 'NotReadableError' || error.name === 'TrackStartError') {
+                    throw new Error('Microphone is in use by another application. Please close other apps using the microphone.');
+                }
+                throw error;
+            }
+        }
+
+        // Start client-side recording
+        async function startLiveRecording() {
+            const duration = parseInt(document.getElementById('recordingDuration').value);
+            const saveRecording = document.getElementById('saveRecording').checked;
+            const resultsDiv = document.getElementById('liveResults');
+
+            // Prevent multiple concurrent recordings
+            if (isRecording) {
+                showNotification('Recording already in progress', 'error');
+                return;
+            }
+
+            // Reset state
+            audioChunks = [];
+
+            try {
+                // Step 1: Initialize microphone
+                showNotification('Requesting microphone access...', 'info');
+                await initializeMicrophone();
+
+                if (!mediaStream || !mediaStream.active) {
+                    throw new Error('Failed to initialize microphone stream');
+                }
+
+                // Step 2: Check MediaRecorder support
+                const support = checkMediaRecorderSupport();
+                if (!support.supported) {
+                    throw new Error(support.message);
+                }
+
+                // Step 3: Create MediaRecorder
+                let mimeType = 'audio/webm;codecs=opus';
+                if (!MediaRecorder.isTypeSupported(mimeType)) {
+                    mimeType = 'audio/webm';
+                    if (!MediaRecorder.isTypeSupported(mimeType)) {
+                        mimeType = 'audio/mp4';
+                        if (!MediaRecorder.isTypeSupported(mimeType)) {
+                            mimeType = ''; // Let browser choose
+                        }
+                    }
+                }
+
+                mediaRecorder = new MediaRecorder(mediaStream, mimeType ? { mimeType } : {});
+
+                // Step 4: Set up dataavailable handler
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data && event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                // Step 5: Handle recording stop
+                mediaRecorder.onstop = async () => {
+                    await processRecording(duration, saveRecording);
+                };
+
+                mediaRecorder.onerror = (event) => {
+                    console.error('MediaRecorder error:', event);
+                    throw new Error('Recording error occurred');
+                };
+
+                // Step 6: Start recording with error handling
+                try {
+                    mediaRecorder.start(100); // Collect data every 100ms
+                    isRecording = true;
+                } catch (startError) {
+                    console.error('Failed to start recording:', startError);
+                    throw new Error('Recording failed to start. Please try again.');
+                }
+
+                // Step 7: Update UI
+                document.getElementById('recordBtn').classList.add('hidden');
+                document.getElementById('stopBtn').classList.remove('hidden');
+                document.getElementById('recordingStatus').innerHTML = `
+                    <div style="color: #e74c3c; font-size: 24px;">🔴 Recording...</div>
+                    <p>Speak into your microphone</p>
+                `;
+                document.getElementById('recordingTimer').classList.remove('hidden');
+
+                // Start timer
+                recordingStartTime = Date.now();
+                recordingInterval = setInterval(updateTimer, 100);
+
+                showLoading(resultsDiv);
+                resultsDiv.innerHTML = '<div style="text-align: center; padding: 20px;"><div class="loading"></div><p>Recording and analyzing...</p></div>';
+
+                // Step 8: Auto-stop after duration
+                setTimeout(() => {
+                    if (isRecording && mediaRecorder && mediaRecorder.state === 'recording') {
+                        stopRecording();
+                    }
+                }, duration * 1000);
+
+            } catch (error) {
+                console.error('Recording error:', error);
+                cleanupRecording();
+                
+                let errorMessage = error.message || 'Recording failed. Please try again.';
+                
+                if (errorMessage.includes('NotAllowedError') || errorMessage.includes('Permission')) {
+                    errorMessage = 'Microphone Access Required. Please allow microphone access and try again.';
+                } else if (errorMessage.includes('NotFoundError')) {
+                    errorMessage = 'No microphone found. Please connect a microphone and try again.';
+                } else if (errorMessage.includes('NotReadableError')) {
+                    errorMessage = 'Microphone is in use by another application.';
+                }
+                
+                resultsDiv.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${errorMessage}
+                    </div>
+                `;
+                showNotification(errorMessage, 'error');
+            }
+
+        }
+
+        // Process recorded audio
+        async function processRecording(duration, saveRecording) {
+            const resultsDiv = document.getElementById('liveResults');
+
+            try {
+                if (audioChunks.length === 0) {
+                    throw new Error('Recording failed. No audio data captured. Please try again.');
+                }
+
+                // Determine the best supported MIME type
+                let mimeType = 'audio/webm;codecs=opus';
+                if (!MediaRecorder.isTypeSupported(mimeType)) {
+                    mimeType = 'audio/webm';
+                    if (!MediaRecorder.isTypeSupported(mimeType)) {
+                        mimeType = 'audio/mp4';
+                        if (!MediaRecorder.isTypeSupported(mimeType)) {
+                            mimeType = 'audio/wav';
+                        }
+                    }
+                }
+                
+                // Create audio blob with supported type
+                const audioBlob = new Blob(audioChunks, { type: mimeType });
+                console.log('Audio blob size:', audioBlob.size, 'type:', audioBlob.type);
+                
+                if (audioBlob.size < 500) {
+                    throw new Error('Recording too short. Please record for longer (ensure microphone is working).');
+                }
+                
+                // Create FormData and append audio file
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'recording.webm');
+                formData.append('duration', duration);
+                formData.append('save_recording', saveRecording);
+
+                showNotification('Analyzing audio...', 'info');
+                resultsDiv.innerHTML = '<div style="text-align: center; padding: 20px;"><div class="loading"></div><p>Analyzing audio...</p></div>';
+
+                // Send to server for analysis
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    throw new Error('Authentication required. Please log in.');
+                }
+                
+                const response = await fetch('/api/analyze/sound', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                console.log('Response status:', response.status);
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => ({}));
+                    throw new Error(errorData.error || errorData.message || 'Analysis failed with status: ' + response.status);
+                }
+
+                const result = await response.json();
+                console.log('Analysis result:', result);
+                
+                if (result.error) {
+                    throw new Error(result.error);
+                }
+                
+                displayResult(resultsDiv, result);
+                showNotification('Live analysis completed!', 'success');
+
+            } catch (error) {
+                console.error('Processing error:', error);
+                resultsDiv.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+                showNotification('Recording failed. Please try again.', 'error');
+            } finally {
+                cleanupRecording();
+            }
+        }
+
+        // Stop recording
+        function stopRecording() {
+            if (!isRecording || !mediaRecorder) {
+                return;
+            }
+
+            try {
+                if (mediaRecorder.state === 'recording') {
+                    mediaRecorder.stop();
+                }
+            } catch (error) {
+                console.error('Error stopping recording:', error);
+                cleanupRecording();
+            }
+        }
+
+        // Cleanup recording resources
+        function cleanupRecording() {
+            isRecording = false;
+            clearInterval(recordingInterval);
+
+            // Stop all tracks in the stream
+            if (mediaStream) {
+                mediaStream.getTracks().forEach(track => {
+                    track.stop();
+                });
+                mediaStream = null;
+            }
+
+            mediaRecorder = null;
+            audioChunks = [];
+
+            // Reset UI
+            document.getElementById('recordBtn').classList.remove('hidden');
+            document.getElementById('stopBtn').classList.add('hidden');
+            document.getElementById('recordingTimer').classList.add('hidden');
+            document.getElementById('recordingStatus').innerHTML = `
+                <div class="upload-icon" style="font-size: 48px;">🎙️</div>
+                <h3>Ready to Record</h3>
+                <p>Click the button below to start recording</p>
+            `;
+        }
+
+        
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - recordingStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function displayResult(container, result) {
+            if (result.error) {
+                container.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${result.error}
+                    </div>
+                `;
+                return;
+            }
+
+            const severityColors = {
+                'none': '#27ae60',
+                'mild': '#f39c12',
+                'moderate': '#e67e22',
+                'severe': '#e74c3c',
+                'unknown': '#95a5a6'
+            };
+
+            const severityColor = severityColors[result.severity] || '#95a5a6';
+
+            container.innerHTML = `
+                <div class="analysis-result" style="margin-top: 20px;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">📊 Analysis Results</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <div class="stat-card" style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 14px; color: #7f8c8d;">Classification</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #2c3e50;">${result.classification || 'Unknown'}</div>
+                        </div>
+                        <div class="stat-card" style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 14px; color: #7f8c8d;">Confidence</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #3498db;">${result.confidence || 0}%</div>
+                        </div>
+                        <div class="stat-card" style="background: #f8f9fa; padding: 15px; border-radius: 10px; text-align: center;">
+                            <div style="font-size: 14px; color: #7f8c8d;">Severity</div>
+                            <div style="font-size: 24px; font-weight: bold; color: ${severityColor}; text-transform: uppercase;">${result.severity || 'unknown'}</div>
+                        </div>
+                    </div>
+
+                    ${result.treatment_recommendations ? `
+                    <div style="background: #e8f4fd; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <h4 style="color: #2980b9; margin-bottom: 10px;">💊 Treatment Recommendations</h4>
+                        <p style="line-height: 1.6;">${result.treatment_recommendations}</p>
+                    </div>
+                    ` : ''}
+
+                    ${result.medications && result.medications.length > 0 ? `
+                    <div style="background: #fef9e7; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <h4 style="color: #f39c12; margin-bottom: 10px;">🏥 Suggested Medications</h4>
+                        <ul style="margin: 0; padding-left: 20px;">
+                            ${result.medications.map(med => `<li>${med}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ` : ''}
+
+                    ${result.segmentation_mask_base64 ? `
+                    <div style="background: #f5f5f5; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <h4 style="color: #34495e; margin-bottom: 10px;">🎯 Attention Map</h4>
+                        <img src="data:image/png;base64,${result.segmentation_mask_base64}" 
+                             style="max-width: 100%; border-radius: 8px; border: 1px solid #ddd;">
+                    </div>
+                    ` : ''}
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: #7f8c8d;">
+                        <span>⏱️ ${result.inference_time_ms || 0}ms</span>
+                        <span>•</span>
+                        <span>🤖 ${result.model_name || 'Unknown'}</span>
+                        <span>•</span>
+                        <span>📌 ${result.model_version || 'v1.0.0'}</span>
+                        <span>•</span>
+                        <span>${result.recording_mode === 'live' ? '🎤 Live Recording' : '📁 File Upload'}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

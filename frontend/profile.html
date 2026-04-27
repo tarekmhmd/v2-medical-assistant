@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Medical AI Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🏥 Medical AI</h2>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard.html" class="nav-link"><span>📊</span> Dashboard</a></li>
+                    <li class="nav-item"><a href="profile.html" class="nav-link active"><span>👤</span> Profile</a></li>
+                    <li class="nav-item"><a href="skin-analysis.html" class="nav-link"><span>🔬</span> Skin Analysis</a></li>
+                    <li class="nav-item"><a href="lab-analysis.html" class="nav-link"><span>🧪</span> Lab Results</a></li>
+                    <li class="nav-item"><a href="chatbot.html" class="nav-link"><span>💬</span> AI Chatbot</a></li>
+                    <li class="nav-item"><a href="sound-analysis.html" class="nav-link"><span>🎤</span> Sound Analysis</a></li>
+                    <li class="nav-item"><a href="health-records.html" class="nav-link"><span>📋</span> Health Records</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link"><span>ℹ️</span> About Us</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link"><span>📧</span> Contact</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link" onclick="logout()"><span>🚪</span> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">
+                <h1>👤 My Profile</h1>
+            </div>
+
+            <div class="card">
+                <div class="profile-header">
+                    <div class="profile-avatar-large" id="profileAvatar">U</div>
+                    <h2 id="profileName">User Name</h2>
+                    <p style="color: #7f8c8d;" id="profileEmail">user@email.com</p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>Profile Completion</span>
+                        <span id="completionPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+                    </div>
+                    <p style="margin-top: 10px; color: #e74c3c; font-size: 0.9rem;">
+                        ⚠️ Complete your profile with accurate information for better health assessments
+                    </p>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" min="1" max="150">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <input type="text" id="address">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        checkAuth();
+        loadProfile();
+
+        async function loadProfile() {
+            try {
+                const profile = await apiCall('/profile');
+                
+                document.getElementById('profileName').textContent = profile.name || 'User';
+                document.getElementById('profileEmail').textContent = profile.email;
+                document.getElementById('profileAvatar').textContent = (profile.name || 'U')[0].toUpperCase();
+                
+                document.getElementById('name').value = profile.name || '';
+                document.getElementById('age').value = profile.age || '';
+                document.getElementById('address').value = profile.address || '';
+                
+                updateCompletionBar(profile);
+            } catch (error) {
+                showNotification('Failed to load profile', 'error');
+            }
+        }
+
+        function updateCompletionBar(profile) {
+            const fields = ['name', 'age', 'address', 'email'];
+            const completed = fields.filter(field => profile[field]).length;
+            const percentage = Math.round((completed / fields.length) * 100);
+            
+            document.getElementById('completionPercent').textContent = percentage + '%';
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressFill').textContent = percentage + '%';
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const data = {
+                name: document.getElementById('name').value,
+                age: parseInt(document.getElementById('age').value),
+                address: document.getElementById('address').value
+            };
+
+            try {
+                await apiCall('/profile', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                showNotification('Profile updated successfully!', 'success');
+                loadProfile();
+            } catch (error) {
+                showNotification('Failed to update profile', 'error');
+            }
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

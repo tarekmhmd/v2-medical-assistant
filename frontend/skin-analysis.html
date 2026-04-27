@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Analysis - Medical AI Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ðŸ¥ Medical AI</h2>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html" class="nav-link">
+                            <span>ðŸ“Š</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profile.html" class="nav-link">
+                            <span>ðŸ‘¤</span> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="skin-analysis.html" class="nav-link active">
+                            <span>ðŸ”¬</span> Skin Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="lab-analysis.html" class="nav-link">
+                            <span>ðŸ§ª</span> Lab Results
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="chatbot.html" class="nav-link">
+                            <span>ðŸ’¬</span> AI Chatbot
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sound-analysis.html" class="nav-link">
+                            <span>ðŸŽ¤</span> Sound Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="health-records.html" class="nav-link">
+                            <span>ðŸ“‹</span> Health Records
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-link">
+                            <span>â„¹ï¸</span> About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contact.html" class="nav-link">
+                            <span>ðŸ“§</span> Contact
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" onclick="logout()">
+                            <span>ðŸšª</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="header">
+                <h1>ðŸ”¬ Skin Condition Analysis</h1>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Upload Skin Image</h2>
+                </div>
+
+                <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">ðŸ“¸</div>
+                    <h3>Click or Drag to Upload</h3>
+                    <p>Upload a clear image of the affected skin area</p>
+                    <p style="color: #95a5a6; font-size: 0.9rem;">Supported formats: JPG, PNG, BMP</p>
+                </div>
+
+                <input type="file" id="fileInput" class="file-input" accept="image/*">
+
+                <div id="imagePreview" class="hidden" style="text-align: center; margin: 20px 0;">
+                    <img id="previewImg" style="max-width: 100%; max-height: 400px; border-radius: 10px;">
+                </div>
+
+                <button id="analyzeBtn" class="btn btn-primary hidden" onclick="analyzeSkin()">
+                    Analyze Skin Condition
+                </button>
+
+                <div id="results"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">â„¹ï¸ Tips for Best Results</h2>
+                </div>
+                <ul style="line-height: 2;">
+                    <li>Use good lighting when taking the photo</li>
+                    <li>Ensure the affected area is clearly visible</li>
+                    <li>Avoid blurry or low-quality images</li>
+                    <li>Take the photo from a close distance</li>
+                    <li>Clean the area before photographing</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        checkAuth();
+
+        let selectedFile = null;
+
+        // Setup file input
+        document.getElementById('fileInput').addEventListener('change', (e) => {
+            handleFileSelection(e.target.files[0]);
+        });
+
+        // Setup drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+        setupDragAndDrop(uploadArea, handleFileSelection);
+
+        function handleFileSelection(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showNotification('Please select a valid image file', 'error');
+                return;
+            }
+
+            selectedFile = file;
+
+            // Show preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('previewImg').src = e.target.result;
+                document.getElementById('imagePreview').classList.remove('hidden');
+                document.getElementById('analyzeBtn').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function analyzeSkin() {
+            if (!selectedFile) {
+                showNotification('Please select an image first', 'error');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('results');
+            showLoading(resultsDiv);
+
+            try {
+                const result = await uploadFile('/analyze/skin', selectedFile, 'image');
+                displaySkinResult(resultsDiv, result);
+                showNotification('Analysis completed successfully!', 'success');
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${error.message}
+                    </div>
+                `;
+                showNotification('Analysis failed. Please try again.', 'error');
+            }
+        }
+
+        function displaySkinResult(container, result) {
+            if (result.error) {
+                container.innerHTML = `
+                    <div class="message error">
+                        <strong>Error:</strong> ${result.error}
+                    </div>
+                `;
+                return;
+            }
+
+            let maskHtml = '';
+            if (result.segmentation_mask_base64) {
+                maskHtml = `
+                    <div class="result-item" style="margin-top: 20px;">
+                        <div class="result-label">Segmentation Mask</div>
+                        <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px;">
+                            <div style="text-align: center;">
+                                <div style="font-weight: 600; margin-bottom: 8px;">Original</div>
+                                <img id="origDisplay" style="max-width: 256px; max-height: 256px; border-radius: 8px; border: 2px solid #ddd;">
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-weight: 600; margin-bottom: 8px;">Lesion Mask</div>
+                                <img src="data:image/png;base64,${result.segmentation_mask_base64}" style="max-width: 256px; max-height: 256px; border-radius: 8px; border: 2px solid #ddd;">
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-weight: 600; margin-bottom: 8px;">Overlay</div>
+                                <canvas id="overlayCanvas" width="256" height="256" style="border-radius: 8px; border: 2px solid #ddd;"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            let probBarsHtml = '';
+            if (result.all_probabilities) {
+                const probs = Object.entries(result.all_probabilities);
+                probs.sort((a, b) => b[1] - a[1]);
+                probBarsHtml = `
+                    <div class="result-item" style="margin-top: 15px;">
+                        <div class="result-label">Class Probabilities</div>
+                        <div style="margin-top: 10px;">
+                            ${probs.map(([cls, pct]) => `
+                                <div style="display: flex; align-items: center; margin-bottom: 6px;">
+                                    <span style="width: 140px; font-size: 0.9rem;">${cls}</span>
+                                    <div style="flex: 1; background: #eee; border-radius: 4px; height: 20px; overflow: hidden;">
+                                        <div style="width: ${pct}%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 4px; min-width: 2px;"></div>
+                                    </div>
+                                    <span style="width: 55px; text-align: right; font-size: 0.9rem; margin-left: 8px;">${pct}%</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = `
+                <div class="result-box">
+                    <div class="result-item">
+                        <div class="result-label">Diagnosis</div>
+                        <div class="result-value">${result.diagnosis || result.classification}</div>
+                    </div>
+
+                    ${result.confidence ? `
+                    <div class="result-item">
+                        <div class="result-label">Confidence</div>
+                        <div class="result-value">${result.confidence}%</div>
+                    </div>
+                    ` : ''}
+
+                    <div class="result-item">
+                        <div class="result-label">Severity</div>
+                        <span class="severity-badge severity-${result.severity}">${result.severity.toUpperCase()}</span>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-label">Treatment Recommendations</div>
+                        <div class="result-value">${result.treatment || result.treatment_recommendations || ''}</div>
+                    </div>
+
+                    ${result.medications && result.medications.length > 0 ? `
+                    <div class="result-item">
+                        <div class="result-label">Medications</div>
+                        <ul style="margin-top: 5px; padding-left: 20px;">
+                            ${result.medications.map(m => `<li>${m}</li>`).join('')}
+                        </ul>
+                    </div>
+                    ` : ''}
+
+                    ${maskHtml}
+                    ${probBarsHtml}
+
+                    <div class="result-item" style="margin-top: 10px; font-size: 0.85rem; color: #888;">
+                        Inference: ${result.inference_time_ms ? result.inference_time_ms.toFixed(0) + 'ms' : 'N/A'}
+                        | Model: ${result.model_name || 'UNetClassifier'} ${result.model_version || ''}
+                        ${result.checkpoint_hash ? '| Checksum: ' + result.checkpoint_hash : ''}
+                    </div>
+                </div>
+            `;
+
+            if (result.segmentation_mask_base64) {
+                const origImg = document.getElementById('origDisplay');
+                const origSrc = document.getElementById('previewImg').src;
+                origImg.src = origSrc;
+
+                origImg.onload = function() {
+                    const canvas = document.getElementById('overlayCanvas');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+
+                    const img = new Image();
+                    img.onload = function() {
+                        canvas.width = img.naturalWidth || 256;
+                        canvas.height = img.naturalHeight || 256;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                        const maskImg = new Image();
+                        maskImg.onload = function() {
+                            ctx.globalAlpha = 0.45;
+                            ctx.fillStyle = '#ff3333';
+                            ctx.fillRect(0, 0, canvas.width, canvas.height);
+                            ctx.globalCompositeOperation = 'destination-in';
+                            ctx.drawImage(maskImg, 0, 0, canvas.width, canvas.height);
+                            ctx.globalCompositeOperation = 'source-over';
+                            ctx.globalAlpha = 1.0;
+
+                            const img2 = new Image();
+                            img2.onload = function() {
+                                ctx.drawImage(img2, 0, 0, canvas.width, canvas.height);
+                            };
+                            img2.src = origSrc;
+                        };
+                        maskImg.src = 'data:image/png;base64,' + result.segmentation_mask_base64;
+                    };
+                    img.src = origSrc;
+                };
+            }
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

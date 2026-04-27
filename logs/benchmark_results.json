@@ -1,0 +1,146 @@
+{
+  "timestamp": "2026-04-12T18:17:11.637589",
+  "environment": {
+    "gpu_available": true,
+    "gpu_name": "NVIDIA GeForce GTX 1650",
+    "gpu_vram_gb": 4.0,
+    "rag_load_time_sec": 29.51
+  },
+  "retrieval": {
+    "latencies": [
+      775.7627964019775,
+      63.011884689331055,
+      76.98702812194824,
+      62.998294830322266,
+      58.00223350524902
+    ],
+    "scores": [
+      0.5513913035392761,
+      0.557330846786499,
+      0.6538212299346924,
+      0.5763505697250366,
+      0.6100411415100098
+    ]
+  },
+  "generation": {
+    "latencies": [],
+    "tokens_per_sec": [
+      4.756968028958758,
+      4.040030136286228,
+      4.683327314879712,
+      4.793516665895788,
+      6.6117300095603255,
+      0,
+      6.434020264092513,
+      7.61943817920853,
+      0,
+      0,
+      7.0727519417029034
+    ]
+  },
+  "full_pipeline": {
+    "latencies": [
+      90130.93638420105,
+      104765.06996154785,
+      100303.61318588257,
+      93616.03283882141,
+      67455.87372779846,
+      1.9962787628173828,
+      63491.63365364075,
+      60962.50033378601,
+      1.0008811950683594,
+      0.0,
+      61291.5563583374
+    ],
+    "breakdown": [
+      {
+        "query": "What are the symptoms of flu?",
+        "latency_ms": 90130.9,
+        "num_retrieved": 3,
+        "top_score": 0.5514,
+        "answer_length": 1715
+      },
+      {
+        "query": "I have fever and headache",
+        "latency_ms": 104765.1,
+        "num_retrieved": 3,
+        "top_score": 0.5573,
+        "answer_length": 1693
+      },
+      {
+        "query": "What causes diabetes?",
+        "latency_ms": 100303.6,
+        "num_retrieved": 3,
+        "top_score": 0.6538,
+        "answer_length": 1879
+      },
+      {
+        "query": "How to treat high blood pressure?",
+        "latency_ms": 93616.0,
+        "num_retrieved": 3,
+        "top_score": 0.5764,
+        "answer_length": 1795
+      },
+      {
+        "query": "What are the side effects of aspirin?",
+        "latency_ms": 67455.9,
+        "num_retrieved": 3,
+        "top_score": 0.61,
+        "answer_length": 1784
+      },
+      {
+        "query": "I have chest pain when exercising",
+        "latency_ms": 2.0,
+        "num_retrieved": 0,
+        "top_score": 0,
+        "answer_length": 187
+      },
+      {
+        "query": "What is the difference between cold and flu?",
+        "latency_ms": 63491.6,
+        "num_retrieved": 3,
+        "top_score": 0.5731,
+        "answer_length": 1634
+      },
+      {
+        "query": "How to prevent heart disease?",
+        "latency_ms": 60962.5,
+        "num_retrieved": 3,
+        "top_score": 0.5683,
+        "answer_length": 1858
+      },
+      {
+        "query": "What are the warning signs of stroke?",
+        "latency_ms": 1.0,
+        "num_retrieved": 0,
+        "top_score": 0,
+        "answer_length": 183
+      },
+      {
+        "query": "I have severe chest pain",
+        "latency_ms": 0.0,
+        "num_retrieved": 0,
+        "top_score": 0,
+        "answer_length": 187
+      },
+      {
+        "query": "I cannot breathe properly",
+        "latency_ms": 61291.6,
+        "num_retrieved": 3,
+        "top_score": 0.5265,
+        "answer_length": 1734
+      }
+    ]
+  },
+  "summary": {
+    "retrieval_avg_ms": 207.4,
+    "retrieval_min_ms": 58.0,
+    "retrieval_max_ms": 775.8,
+    "full_avg_ms": 64202.0,
+    "full_min_ms": 1.0,
+    "full_max_ms": 104765.1,
+    "full_median_ms": 65473.8,
+    "tokens_per_sec_avg": 5.8,
+    "tokens_per_sec_max": 7.6
+  }
+}
