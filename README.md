@@ -454,24 +454,45 @@ frontend/
 
 - Python 3.11+
 - pip (Python package manager)
-- Git LFS (for downloading model files)
+- Git LFS (for downloading model files — see setup instructions below)
 - Tesseract OCR (optional, for lab report analysis)
 
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/tarekmhmd/Medical-AI-Assistant-Platform.git
-cd Medical-AI-Assistant-Platform
+git clone https://github.com/tarekmhmd/v2-medical-assistant.git
+cd v2-medical-assistant
 ```
 
 ### Step 2: Install Git LFS and Download Models
 
+This repository includes trained AI model checkpoints required for inference.
+The models are stored using Git LFS (Git Large File Storage).
+
 ```bash
+# Install Git LFS (if not already installed)
+# Windows: https://git-lfs.com
+# Linux:   sudo apt install git-lfs
+# macOS:   brew install git-lfs
+
+# Initialize Git LFS
 git lfs install
+
+# Pull the model checkpoints
 git lfs pull
 ```
 
-This downloads the large model files (.pth) from Git LFS.
+This downloads the large model files (.pth) from Git LFS to the `checkpoints/` directory.
+
+**What you get:**
+- `checkpoints/production/best_model.pth` — EfficientNet-B0 skin classifier (9 classes, 94.8% accuracy)
+- `checkpoints/production/skin_best.pth` — UNet-based skin analyzer (segmentation + classification)
+- `checkpoints/training/last_model.pth` — Latest training checkpoint
+- `checkpoints/lab_model_cls_seg_trained.pth` — Lab report analyzer
+- Additional archived and historical checkpoints
+
+If `git lfs pull` fails due to network or quota limits, download the models manually from:
+https://github.com/tarekmhmd/v2-medical-assistant/releases
 
 ### Step 3: Create Virtual Environment
 
