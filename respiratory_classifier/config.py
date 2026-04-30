@@ -33,7 +33,7 @@ SEED = 42
 NUM_WORKERS = 0
 PIN_MEMORY = True
 
-CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints"
+CHECKPOINT_DIR = PROJECT_ROOT / "exported_checkpoints"
 TRAIN_AUDIO_DIR = PROJECT_ROOT / "data" / "sound" / "train"
 VAL_AUDIO_DIR = PROJECT_ROOT / "data" / "sound" / "val"
 TEST_AUDIO_DIR = PROJECT_ROOT / "data" / "sound" / "test"

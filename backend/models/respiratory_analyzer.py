@@ -109,7 +109,7 @@ class RespiratoryAnalyzer:
             self.model = MedicalAudioClassifier(num_classes=NUM_CLASSES, dropout=0.0)
             
             if checkpoint_path is None:
-                checkpoint_path = PROJECT_ROOT / "medical_audio_classifier" / "checkpoints" / "best_model_binary.pth"
+                checkpoint_path = PROJECT_ROOT / "exported_checkpoints" / "best_model_binary.pth"
             
             checkpoint_path = Path(checkpoint_path)
             

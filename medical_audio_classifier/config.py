@@ -62,7 +62,7 @@ UNIFIED_TEST_DATASETS = [
 ]
 
 # ========== CHECKPOINT CONFIG ==========
-CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints"
+CHECKPOINT_DIR = PROJECT_ROOT.parent / "exported_checkpoints"
 BEST_MODEL_PATH = CHECKPOINT_DIR / "best_model_binary.pth"
 LAST_MODEL_PATH = CHECKPOINT_DIR / "last_model_binary.pth"
 LOG_DIR = PROJECT_ROOT / "logs"

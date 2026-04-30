@@ -14,7 +14,7 @@ services:
     volumes:
       - ./backend/logs:/app/logs
       - ./backend/uploads:/app/uploads
-      - ./medical_audio_classifier/checkpoints:/app/medical_audio_classifier/checkpoints
+      - ./exported_checkpoints:/app/exported_checkpoints
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5000/health", "||", "exit", "1"]
       interval: 30s
@@ -22,7 +22,7 @@ services:
       retries: 3
       start_period: 40s
     environment:
-      - MODEL_PATH=/app/medical_audio_classifier/checkpoints/best_model_binary.pth
+      - MODEL_PATH=/app/exported_checkpoints/best_model_binary.pth
       - DEVICE=auto
       - FLASK_ENV=production
     networks:

@@ -19,7 +19,7 @@ PROJECT_DIR = Path(__file__).parent.resolve()
 VENV_PYTHON = PROJECT_DIR / "venv" / "Scripts" / "python.exe"
 SERVER_SCRIPT = PROJECT_DIR / "run_server.py"
 BACKEND_DIR = PROJECT_DIR / "backend"
-CHECKPOINT_DIR = PROJECT_DIR / "checkpoints"
+CHECKPOINT_DIR = PROJECT_DIR / "exported_checkpoints"
 LOG_DIR = PROJECT_DIR / "logs"
 
 

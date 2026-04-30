@@ -35,7 +35,7 @@ from utils import (
     check_disk_space,
 )
 
-COSWARA_CKPT_PATH = Path("checkpoints") / "best_model.pth"
+COSWARA_CKPT_PATH = Path("exported_checkpoints") / "best_model.pth"
 
 
 def freeze_backbone(model):

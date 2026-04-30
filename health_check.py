@@ -33,7 +33,7 @@ except: fail('scikit-learn NOT installed')
 # ===== 2. FILE INTEGRITY =====
 print('\n--- 2. FILE INTEGRITY ---')
 checks = [
-    ('checkpoints/ dir', os.path.isdir('checkpoints')),
+    ('exported_checkpoints/ dir', os.path.isdir('exported_checkpoints')),
     ('backend/ dir', os.path.isdir('backend')),
     ('frontend/ dir', os.path.isdir('frontend')),
     ('run_server.py', os.path.isfile('run_server.py')),
@@ -46,7 +46,7 @@ for name, exists in checks:
 
 # PTH files
 pth_files = []
-for r, dirs, files in os.walk('checkpoints'):
+for r, dirs, files in os.walk('exported_checkpoints'):
     for fn in files:
         if fn.endswith('.pth'): pth_files.append(os.path.join(r, fn))
 if pth_files:

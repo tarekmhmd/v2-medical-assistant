@@ -368,7 +368,7 @@ def train():
             collate_fn=collate_fn,
         )
 
-        best_path = Path("checkpoints") / "best_model.pth"
+        best_path = Path("exported_checkpoints") / "best_model.pth"
         if best_path.exists():
             ckpt = torch.load(str(best_path), map_location="cpu", weights_only=False)
             model.load_state_dict(ckpt["model_state_dict"])
@@ -417,7 +417,7 @@ def infer(audio_path, checkpoint_path=None, device_str=None):
     model = build_model(num_classes=NUM_CLASSES, dropout=0.0, device=device)
 
     if checkpoint_path is None:
-        checkpoint_path = Path("checkpoints") / "best_model.pth"
+        checkpoint_path = Path("exported_checkpoints") / "best_model.pth"
     checkpoint_path = Path(checkpoint_path)
 
     if not checkpoint_path.exists():

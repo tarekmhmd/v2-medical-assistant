@@ -92,7 +92,7 @@ class SkinAnalyzer:
     }
     
     def __init__(self):
-        self.checkpoint_path = os.path.join(PROJECT_ROOT, 'checkpoints', 'production', 'skin_best.pth')
+        self.checkpoint_path = os.path.join(PROJECT_ROOT, 'exported_checkpoints', 'skin_best.pth')
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         
         # Disease class mapping (legacy compatibility)

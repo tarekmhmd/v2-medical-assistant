@@ -54,7 +54,7 @@ def create_model(num_classes):
 
 # Paths - will be set dynamically
 CHECKPOINT_PATH = None
-MODEL_DIR = r"E:\project 2\checkpoints"
+MODEL_DIR = r"E:\project 2\exported_checkpoints"
 
 def find_latest_model():
     """Find the newest .pth model file based on modification time."""

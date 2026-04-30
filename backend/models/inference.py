@@ -53,7 +53,7 @@ def load_model(checkpoint_path=None):
         model = RespiratoryClassifier(num_classes=4, dropout=0.0)
         
         if checkpoint_path is None:
-            checkpoint_path = PROJECT_ROOT / "checkpoints" / "best_model.pth"
+            checkpoint_path = PROJECT_ROOT / "exported_checkpoints" / "best_model.pth"
         
         checkpoint_path = Path(checkpoint_path)
         

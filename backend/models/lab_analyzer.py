@@ -81,7 +81,7 @@ class LabAnalyzer:
     }
     
     def __init__(self):
-        self.checkpoint_path = os.path.join(PROJECT_ROOT, 'checkpoints', 'lab_model_cls_seg_trained.pth')
+        self.checkpoint_path = os.path.join(PROJECT_ROOT, 'exported_checkpoints', 'lab_model_cls_seg_trained.pth')
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         
         self.verification_passed = False

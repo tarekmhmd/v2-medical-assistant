@@ -1,0 +1,91 @@
+{
+  "backup_id": "2026-04-30_16-37",
+  "created_at": "2026-04-30T13:38:24.521621",
+  "quick": true,
+  "only_configs": false,
+  "total_size_bytes": 3862156975,
+  "total_size_human": "3.86 GB",
+  "entry_count": 16,
+  "entries": [
+    {
+      "source": "exported_checkpoints",
+      "size_bytes": 223316369,
+      "status": "OK (223.32 MB, 4 files): exported_checkpoints"
+    },
+    {
+      "source": "backend\\models\\data\\vector_db",
+      "size_bytes": 1229213508,
+      "status": "OK (1.23 GB, 2 files): backend\\models\\data\\vector_db"
+    },
+    {
+      "source": "backend\\models",
+      "size_bytes": 1229488393,
+      "status": "OK (1.23 GB, 15 files): backend\\models"
+    },
+    {
+      "source": "backend\\app.py",
+      "size_bytes": 60215,
+      "status": "OK (60.2 KB): backend\\app.py"
+    },
+    {
+      "source": "backend\\.env",
+      "size_bytes": 509,
+      "status": "OK (509 B): backend\\.env"
+    },
+    {
+      "source": "medical_audio_classifier\\src",
+      "size_bytes": 33831,
+      "status": "OK (33.8 KB, 6 files): medical_audio_classifier\\src"
+    },
+    {
+      "source": "medical_audio_classifier\\config.py",
+      "size_bytes": 2271,
+      "status": "OK (2.3 KB): medical_audio_classifier\\config.py"
+    },
+    {
+      "source": "respiratory_classifier",
+      "size_bytes": 56658,
+      "status": "OK (56.7 KB, 6 files): respiratory_classifier"
+    },
+    {
+      "source": "checkpoints",
+      "size_bytes": 286006,
+      "status": "OK (286.0 KB, 6 files): checkpoints"
+    },
+    {
+      "source": "data\\vector_db",
+      "size_bytes": 1179676996,
+      "status": "OK (1.18 GB, 4 files): data\\vector_db"
+    },
+    {
+      "source": "docker-compose.yml",
+      "size_bytes": 1020,
+      "status": "OK (1.0 KB): docker-compose.yml"
+    },
+    {
+      "source": "start_server.py",
+      "size_bytes": 7224,
+      "status": "OK (7.2 KB): start_server.py"
+    },
+    {
+      "source": "run_server.py",
+      "size_bytes": 5141,
+      "status": "OK (5.1 KB): run_server.py"
+    },
+    {
+      "source": "health_check.py",
+      "size_bytes": 8423,
+      "status": "OK (8.4 KB): health_check.py"
+    },
+    {
+      "source": "requirements.txt",
+      "size_bytes": 195,
+      "status": "OK (195 B): requirements.txt"
+    },
+    {
+      "source": ".gitattributes",
+      "size_bytes": 216,
+      "status": "OK (216 B): .gitattributes"
+    }
+  ]
+}
